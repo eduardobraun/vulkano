@@ -424,6 +424,25 @@ impl<L> AutoCommandBufferBuilder<L> {
             Box::new(record_func),
         ));
     }
+
+    /// Insert a raw pipeline barrier immediately, bypassing auto-barrier tracking.
+    ///
+    /// This is useful for buffers accessed via BDA (buffer device address) that the
+    /// automatic resource tracking system cannot observe. The caller is responsible
+    /// for ensuring correct synchronization.
+    ///
+    /// # Safety
+    ///
+    /// The caller must ensure that the barrier is valid and that no overlapping
+    /// access occurs.
+    #[inline]
+    pub unsafe fn pipeline_barrier(
+        &mut self,
+        dependency_info: &DependencyInfo,
+    ) -> Result<&mut Self, Box<ValidationError>> {
+        unsafe { self.inner.pipeline_barrier(dependency_info)?; }
+        Ok(self)
+    }
 }
 
 unsafe impl<L> DeviceOwned for AutoCommandBufferBuilder<L> {
