@@ -691,3 +691,9 @@ impl Display for Requires {
 /// syntax from being used.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)] // add traits as needed
 pub struct NonExhaustive(pub(crate) ());
+
+impl Default for NonExhaustive {
+    fn default() -> Self {
+        Self(())
+    }
+}
